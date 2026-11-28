@@ -81,7 +81,7 @@ em{font-style:normal;color:var(--violeta)}
 .marcas-hub .logo-t{border:1px solid var(--linea)}
 .marcas-hub .logos-dest .logo-t{height:104px;--lh:68px}.marcas-hub .logos-dest .sin-logo{font-size:19px}
 .marcas-hub .logos-resto{grid-template-columns:repeat(4,minmax(0,1fr))}
-@media (max-width:560px){.marcas-hub .logos-resto{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.marcas-hub .logos-resto{grid-template-columns:repeat(2,minmax(0,1fr))}.chip-nuevo{min-height:38px;padding:8px 14px;font-size:13px}.hub .chip-nuevo b{font-size:11px}}
 .marcas-hub .logos-resto .logo-t{height:76px;--lh:44px}.marcas-hub .logos-resto .logo-t.medio{--lh:54px}.marcas-hub .logos-resto .logo-t.cuad{--lh:64px}.marcas-hub .logos-dest .logo-t.cuad{--lh:88px}.marcas-hub .logos-resto .sin-logo{font-size:15px}
 .logos-mas{font-size:13px;color:var(--apagado)}
 .chip-nuevo{display:inline-flex;align-items:center;gap:8px;color:#fff;cursor:pointer;transition:background .2s}
@@ -395,7 +395,7 @@ em{font-style:normal;color:var(--violeta)}
 /* celular y pantallas angostas: la hoja ocupa todo y las columnas se apilan */
 @container escena (max-aspect-ratio:1/1){
   .hoja{--u:2.15cqw;width:100cqw;height:100cqh;aspect-ratio:auto;border-radius:24px}
-  .lam{padding:20px 18px 26px;gap:16px}.mid{align-items:start;align-content:start;gap:16px;min-height:auto}
+  .lam{padding:18px 16px 18px;gap:14px}.mid{align-items:start;align-content:start;gap:16px;min-height:auto}
   .t{font-size:7cqw}.t-act{font-size:8.4cqw;white-space:normal}.ante,.vio{font-size:6cqw}.gigante{font-size:14cqw;white-space:normal}
   .demo,.medir,.incl,.cobro,.somos,.canales{grid-template-columns:minmax(0,1fr)}
   .marcas .logos-resto{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -403,12 +403,31 @@ em{font-style:normal;color:var(--violeta)}
   .paso-h{padding:9px 12px;gap:10px}.herr-top{padding:8px 12px}.preg{margin-bottom:.4em}.veredicto{padding:8px 12px}.res-num{flex-direction:row;align-items:baseline;gap:8px}.log-i{padding:8px 10px}.log-hint{padding:12px 14px}.log-hint svg{--rot:90deg;min-width:24px}
   .listo:not(.es-deenex) .herr{display:none}.res-dx{display:none}.es-deenex .res-dx{display:flex}.es-deenex .res-mk{display:none}
   .dx-tit::after{display:none}.es-deenex .dx-r{line-height:1.35}.es-deenex .paso-h{padding:8px 12px}.res>div{gap:6px}.es-deenex .res-num b{font-size:8cqw}
-  .cifra{font-size:26cqw}
-  .red{width:100%}.canal{font-size:11px;padding:6px 10px}.nucleo{width:30%}.nucleo small{display:none}
-  .cel{height:min(560px,150cqw);margin-inline:auto}.pant{font-size:12.5px}.cel::after{top:14px;height:16px}
+  .cifra{font-size:18cqw}
+  .red{width:100%}.canal{font-size:11.5px;padding:8px 11px;min-height:36px}.canal[style*="--x:14%"]{left:24%!important}.canal[style*="--x:86%"]{left:76%!important}.nucleo{width:30%}.nucleo small{display:none}
+  .cel{height:min(440px,122cqw);margin-inline:auto}.pant{font-size:12.5px}.cel::after{top:14px;height:16px}
   .cambio-f{grid-template-columns:minmax(0,1fr);gap:4px}.cambio-f .flecha,.cambio-f.cabecera{display:none}
   .cambio-f .hoy::before{content:"Hoy: "}
   .linea-t li{grid-template-columns:minmax(0,1fr);gap:4px}
+  /* celular: letras legibles y botones para el dedo */
+  .rot,.ojo,.log-q,.paso-pill,.capa,.capas-h span{font-size:11.5px}
+  .nuevo,.act-cab .nuevo{font-size:11px}
+  .opc{min-height:40px;padding:.55em 1em}
+  .paso-h:not(.actual):not(.hecho) .opcs{display:none}
+  .chips.grandes .chip{font-size:12px;padding:.45em .85em}
+  .celda[data-nombre="incluye"] .lam>.nota{display:none}
+  /* hoja 6: el WhatsApp pasa a ser una tarjeta, sin el celular entero */
+  .celda[data-nombre="mensaje"] .cel{height:auto;aspect-ratio:auto;width:100%;padding:6px;border-radius:22px;animation:none}
+  .celda[data-nombre="mensaje"] .cel::after,.celda[data-nombre="mensaje"] .estado,.celda[data-nombre="mensaje"] .wa-pie{display:none}
+  .celda[data-nombre="mensaje"] .pant{height:auto;border-radius:17px}
+  .celda[data-nombre="mensaje"] .wa-top{padding:10px 12px}
+  .celda[data-nombre="mensaje"] .wa-chat{flex:none;padding:10px 12px 12px}
+  .celda[data-nombre="mensaje"] .lam>.mid .nota,.celda[data-nombre="mensaje"] .wa-bots{display:none}
+  .datos .chip{font-size:11.5px;padding:.45em .8em}
+  .res-dx .res-num{display:none}.es-deenex .paso-h{padding:7px 12px}
+  .celda[data-nombre="club"] .cel{height:min(492px,138cqw)}
+  .celda[data-nombre="incluye"] .t{font-size:6.2cqw}
+  .chips.grandes{gap:6px}.incl .crd{gap:12px;padding:14px}.incl-parte{gap:8px}.incl-parte+.incl-parte{padding-top:12px}
 }
 @media (max-width:640px){.ptos{display:none}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
