@@ -164,6 +164,7 @@ em{font-style:normal;color:var(--violeta)}
 .num{width:calc(2.4*var(--u));height:calc(2.4*var(--u));min-width:24px;min-height:24px;border-radius:50%;display:grid;place-items:center;background:var(--marco);color:var(--noche);font-weight:700;font-size:max(11px,calc(1.05*var(--u)));transition:background .3s,color .3s}
 .paso-h.actual .num{background:var(--noche);color:#fff}
 .preg{font-weight:700;font-size:max(13px,calc(1.35*var(--u)));line-height:1.25;margin-bottom:.55em}
+.dx-tit{display:none}
 .opcs{display:flex;flex-wrap:wrap;gap:calc(.6*var(--u))}
 .opc{padding:.5em .95em;border-radius:99px;border:1.5px solid var(--linea);background:#fff;font-size:max(12px,calc(1.15*var(--u)));font-weight:500;color:var(--noche);transition:border-color .2s,background .2s,transform .2s}
 .opc:hover{border-color:var(--noche);transform:translateY(-1px)}
@@ -182,16 +183,28 @@ em{font-style:normal;color:var(--violeta)}
 .es-deenex .paso-h{opacity:1;color:#fff;border-color:rgba(255,255,255,.16)}
 .es-deenex .num{background:#fff;color:var(--violeta2)}
 .es-deenex .opcs{display:none}
-.es-deenex .paso-h.hecho .elegido{display:block;color:#fff;opacity:.55;text-decoration:line-through;font-weight:500;margin-bottom:.4em}
-.es-deenex .dx-r{display:inline-flex;align-items:center;gap:.5em;padding:.45em .95em;border-radius:99px;background:rgba(255,255,255,.18);font-weight:700;font-size:max(12px,calc(1.2*var(--u)));animation:brota .5s var(--rebote) both;animation-delay:calc(var(--p)*.25s + .3s)}
-.dx-r::before{content:"✓"}
+.es-deenex .paso-h .elegido,.es-deenex .preg{display:none}
+.es-deenex .dx-tit{display:flex;align-items:center;gap:.6em;flex-wrap:wrap;font-weight:700;font-size:max(13px,calc(1.4*var(--u)));line-height:1.2;color:#fff;margin-bottom:.35em;animation:brota .45s var(--rebote) both;animation-delay:calc(var(--p)*.25s + .25s)}
+.dx-tit::after{content:"Con datos";padding:.2em .65em;border-radius:99px;background:rgba(255,255,255,.2);font-size:.72em;letter-spacing:.06em;text-transform:uppercase}
+.es-deenex .dx-r{display:block;font-size:max(12px,calc(1.15*var(--u)));line-height:1.45;color:rgba(255,255,255,.88);max-width:46ch;animation:brota .5s var(--rebote) both;animation-delay:calc(var(--p)*.25s + .35s)}
+
 .res{display:grid;grid-template-rows:minmax(0,1fr) auto;gap:calc(1.4*var(--u));min-width:0}
 .res>div{grid-area:1/1;display:flex;flex-direction:column;justify-content:center;gap:calc(1.1*var(--u));transition:opacity .3s,transform .3s var(--curva),visibility 0s linear .3s}
-.res-mk,.res-dx{opacity:0;visibility:hidden;transform:translateY(10px)}
-.listo .res-ini,.es-deenex .res-ini{opacity:0;visibility:hidden}
-.listo:not(.es-deenex) .res-mk,.es-deenex .res-dx{opacity:1;visibility:visible;transform:none;transition:opacity .45s,transform .5s var(--curva),visibility 0s}
+.res-dx{opacity:0;visibility:hidden;transform:translateY(10px)}
+.es-deenex .res-mk{opacity:0;visibility:hidden;transform:translateY(-10px)}
+.es-deenex .res-dx{opacity:1;visibility:visible;transform:none;transition:opacity .45s,transform .5s var(--curva),visibility 0s}
 .es-deenex .res-dx{transition-delay:.6s}
-.res-ini .sub{max-width:28ch}
+.res-mk{justify-content:flex-start!important}
+.log{display:flex;flex-direction:column;gap:calc(.7*var(--u))}
+.log-hint{font-size:max(12px,calc(1.2*var(--u)));color:var(--apagado);line-height:1.4}
+.log-i{padding:calc(.85*var(--u)) calc(1.1*var(--u));border-radius:calc(1*var(--u));background:#fff;border:1px solid var(--linea);animation:brota .4s var(--rebote) both}
+.log-cab{display:flex;align-items:center;gap:.55em;flex-wrap:wrap}
+.log-q{font-size:max(10.5px,calc(.9*var(--u)));font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--apagado)}
+.log-cab b{font-size:max(13px,calc(1.3*var(--u)));font-weight:700}
+.intu{margin-left:auto;padding:.2em .7em;border-radius:99px;background:#FFF0E3;color:#B4540A;font-size:max(10.5px,calc(.9*var(--u)));font-weight:700;letter-spacing:.04em}
+.log-p{margin-top:.3em;font-size:max(12px,calc(1.1*var(--u)));line-height:1.35;color:var(--apagado)}
+.veredicto .t-ve{display:block;margin-top:.5em;font-size:.85em;color:var(--apagado)}
+.veredicto.no{border-color:#F3C9A6;background:#FFF8F2}
 .res-num{display:flex;flex-direction:column;gap:.3em}
 .res-num b{font-family:var(--titulo);font-weight:300;font-size:calc(6*var(--u));line-height:1;letter-spacing:-.03em;color:var(--noche);font-variant-numeric:tabular-nums}
 .res-dx .res-num b{color:var(--violeta)}
@@ -377,7 +390,9 @@ em{font-style:normal;color:var(--violeta)}
   .demo,.medir,.incl,.cobro,.somos,.canales{grid-template-columns:minmax(0,1fr)}
   .marcas .logos-resto{grid-template-columns:repeat(2,minmax(0,1fr))}
   .sim{grid-template-columns:minmax(0,1fr);gap:14px}.res{gap:12px}.res-num b{font-size:9cqw}.res>div{justify-content:flex-start;gap:8px}.btn-comparar{justify-self:stretch;min-height:46px}
-  .paso-h{padding:9px 12px;gap:10px}.herr-top{padding:8px 12px}.preg{margin-bottom:.4em}.veredicto{padding:8px 12px}.res-num{flex-direction:row;align-items:baseline;gap:8px}.es-deenex .paso-h.hecho .elegido{display:none}
+  .paso-h{padding:9px 12px;gap:10px}.herr-top{padding:8px 12px}.preg{margin-bottom:.4em}.veredicto{padding:8px 12px}.res-num{flex-direction:row;align-items:baseline;gap:8px}.log-i{padding:8px 10px}
+  .listo:not(.es-deenex) .herr{display:none}.res-dx{display:none}.es-deenex .res-dx{display:flex}.es-deenex .res-mk{display:none}
+  .dx-tit::after{display:none}.es-deenex .dx-r{line-height:1.35}.es-deenex .paso-h{padding:8px 12px}.res>div{gap:6px}.es-deenex .res-num b{font-size:8cqw}
   .cifra{font-size:26cqw}
   .red{width:100%}.canal{font-size:11px;padding:6px 10px}.nucleo{width:30%}.nucleo small{display:none}
   .cel{height:min(560px,150cqw);margin-inline:auto}.pant{font-size:12.5px}.cel::after{top:14px;height:16px}
@@ -487,14 +502,13 @@ em{font-style:normal;color:var(--violeta)}
         <div class="herr sube" style="--k:2">
           <div class="herr-top"><i></i><i></i><i></i><span class="mk-t">Campañas · Nueva campaña</span><span class="dx-t">Deenex · lo hace nuestro equipo</span></div>
           <ol class="pasos-h" id="pasos-h">
-            <li class="paso-h actual" style="--p:0"><span class="num">1</span><div><p class="preg">¿A quién le escribís?</p><div class="opcs"><button type="button" class="opc">A todos</button><button type="button" class="opc">No vienen hace 30 días</button><button type="button" class="opc">Los que más gastan</button></div><p class="elegido"></p><p class="dx-r">A cada cliente, según cuándo compra</p></div></li>
-            <li class="paso-h" style="--p:1"><span class="num">2</span><div><p class="preg">¿Qué beneficio le das?</p><div class="opcs"><button type="button" class="opc">10% off</button><button type="button" class="opc">15% off</button><button type="button" class="opc">Envío gratis</button></div><p class="elegido"></p><p class="dx-r">El que lo hace volver, ya probado</p></div></li>
-            <li class="paso-h" style="--p:2"><span class="num">3</span><div><p class="preg">¿Cuándo la mandás?</p><div class="opcs"><button type="button" class="opc">Hoy 12 h</button><button type="button" class="opc">Viernes 20 h</button><button type="button" class="opc">Domingo 11 h</button></div><p class="elegido"></p><p class="dx-r">Su día y su hora</p></div></li>
+            <li class="paso-h actual" style="--p:0"><span class="num">1</span><div><p class="preg">¿A quién le escribís?</p><p class="dx-tit">Segmento con datos</p><div class="opcs"><button type="button" class="opc">A todos</button><button type="button" class="opc">No vienen hace 30 días</button><button type="button" class="opc">Los que más gastan</button></div><p class="elegido"></p><p class="dx-r">Nuestros científicos de datos analizan qué tipo de clientes tiene tu marca y arman el segmento.</p></div></li>
+            <li class="paso-h" style="--p:1"><span class="num">2</span><div><p class="preg">¿Qué beneficio le das?</p><p class="dx-tit">Beneficio exclusivo</p><div class="opcs"><button type="button" class="opc">10% off</button><button type="button" class="opc">15% off</button><button type="button" class="opc">Envío gratis</button></div><p class="elegido"></p><p class="dx-r">Sale de los patrones de consumo y de comportamiento. Los topes los definimos con vos.</p></div></li>
+            <li class="paso-h" style="--p:2"><span class="num">3</span><div><p class="preg">¿Cuándo la mandás?</p><p class="dx-tit">Campaña de punta a punta</p><div class="opcs"><button type="button" class="opc">Hoy 12 h</button><button type="button" class="opc">Viernes 20 h</button><button type="button" class="opc">Domingo 11 h</button></div><p class="elegido"></p><p class="dx-r">Con todos los datos, la lanzamos en su momento y la medimos contra el grupo de control.</p></div></li>
           </ol>
         </div>
         <div class="res sube" style="--k:3" aria-live="polite">
-          <div class="res-ini"><p class="rot">Paso <span id="sim-paso">1</span> de 3</p><p class="sub">Armá una campaña: <b>tocá una opción en cada paso.</b></p></div>
-          <div class="res-mk"><p class="res-num"><b id="sim-tiempo">0:00</b><span>tardaste en armar una campaña</span></p><p class="sub">3 decisiones a ciegas. Y se repite <b>cada semana, en cada local.</b></p><p class="veredicto">¿Cuánto vendió? <b>Sin un grupo de control, no se sabe.</b></p></div>
+          <div class="res-mk"><p class="rot">Tu campaña · <span id="sim-paso">paso 1 de 3</span></p><ol class="log" id="sim-log"><li class="log-hint">Tocá una opción en cada paso: lo que elijas aparece acá.</li></ol><p class="veredicto no" id="sim-veredicto" hidden>Todo por intuición. Sin una lectura de los datos, no hay una dirección clara. <b>¿Cuánto vendió? No se puede medir.</b><span class="t-ve">Tardaste <span id="sim-tiempo">0:00</span>. Y se repite cada semana, en cada local.</span></p></div>
           <div class="res-dx"><p class="res-num"><b>1</b><span>reunión por mes, para ver resultados y decidir juntos</span></p><p class="veredicto si">¿Cuánto vendió? <b>Medido contra el grupo de control.</b></p><div class="capas-h"><span>Deenex Growth</span><span>Canal propio</span><span>Deenex Activa</span></div><p class="par">Lo único que te pedimos: <em>trabajar a la par.</em></p></div>
           <button type="button" class="btn btn-comparar invita" id="comparar" hidden>Ahora, con Deenex</button>
         </div>
@@ -914,6 +928,8 @@ em{font-style:normal;color:var(--violeta)}
 
   // hoja 2 · probalo como hoy y después, con Deenex
   const merc = $('mercado'), comparar = $('comparar'), pasosH = [...merc.querySelectorAll('.paso-h')];
+  const QUE = ['A quién', 'Beneficio', 'Cuándo'];
+  const PROBLEMA = ['Sin leer qué tipo de clientes tiene tu marca.', 'Sin datos de qué lo hace volver ni de cuánto te cuesta.', 'La misma hora para todos, sin saber cuándo compra cada uno.'];
   let pasoSim = 0, t0 = performance.now();
   function tituloDeenex(on) {
     merc.querySelector('.t-doble .mk').setAttribute('aria-hidden', String(on));
@@ -923,17 +939,34 @@ em{font-style:normal;color:var(--violeta)}
     pasoSim = 0; t0 = performance.now();
     merc.classList.remove('listo', 'es-deenex'); tituloDeenex(false);
     pasosH.forEach((li, k) => { li.classList.toggle('actual', k === 0); li.classList.remove('hecho'); li.querySelector('.elegido').textContent = ''; });
-    $('sim-paso').textContent = '1';
+    $('sim-paso').textContent = 'paso 1 de 3';
+    const pista = document.createElement('li'); pista.className = 'log-hint'; pista.textContent = 'Tocá una opción en cada paso: lo que elijas aparece acá.';
+    $('sim-log').replaceChildren(pista);
+    $('sim-veredicto').hidden = true;
     comparar.hidden = true; comparar.textContent = 'Ahora, con Deenex'; comparar.classList.add('invita');
+  }
+  function anotar(k, eleccion) {
+    const li = document.createElement('li'); li.className = 'log-i';
+    const cab = document.createElement('div'); cab.className = 'log-cab';
+    const q = document.createElement('span'); q.className = 'log-q'; q.textContent = QUE[k];
+    const b = document.createElement('b'); b.textContent = eleccion;
+    const intu = document.createElement('span'); intu.className = 'intu'; intu.textContent = 'Por intuición';
+    cab.append(q, b, intu);
+    const pr = document.createElement('p'); pr.className = 'log-p'; pr.textContent = PROBLEMA[k];
+    li.append(cab, pr);
+    const log = $('sim-log'); log.querySelector('.log-hint')?.remove(); log.append(li);
   }
   pasosH.forEach((li, k) => li.querySelectorAll('.opc').forEach(b => b.addEventListener('click', () => {
     if (k !== pasoSim || merc.classList.contains('es-deenex')) return;
     li.querySelector('.elegido').textContent = '✓ ' + b.textContent;
     li.classList.remove('actual'); li.classList.add('hecho');
+    anotar(k, b.textContent);
     pasoSim++;
-    if (pasoSim < pasosH.length) { pasosH[pasoSim].classList.add('actual'); $('sim-paso').textContent = String(pasoSim + 1); return; }
+    if (pasoSim < pasosH.length) { pasosH[pasoSim].classList.add('actual'); $('sim-paso').textContent = 'paso ' + (pasoSim + 1) + ' de 3'; return; }
     const seg = Math.round((performance.now() - t0) / 1000);
     $('sim-tiempo').textContent = Math.floor(seg / 60) + ':' + String(seg % 60).padStart(2, '0');
+    $('sim-paso').textContent = 'lista';
+    $('sim-veredicto').hidden = false;
     merc.classList.add('listo'); comparar.hidden = false;
   })));
   comparar.addEventListener('click', () => {
@@ -941,7 +974,7 @@ em{font-style:normal;color:var(--violeta)}
     comparar.classList.remove('invita');
     merc.classList.add('es-deenex'); tituloDeenex(true);
     comparar.textContent = 'Volver a probar';
-    $('aviso').textContent = 'Con Deenex: a cada cliente según cuándo compra, el beneficio que lo hace volver y su día y su hora, medido contra el grupo de control. Lo único que te pedimos: trabajar a la par.';
+    $('aviso').textContent = 'Con Deenex: nuestros científicos de datos arman el segmento, el beneficio exclusivo sale de los patrones de consumo con topes definidos con vos, y la campaña se lanza y se mide de punta a punta contra el grupo de control.';
   });
 
   pintarClub(); pintarRed();
