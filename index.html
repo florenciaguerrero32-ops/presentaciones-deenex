@@ -228,6 +228,7 @@ em{font-style:normal;color:var(--violeta)}
 .capas-h{display:flex;flex-wrap:wrap;gap:calc(.5*var(--u))}
 .capas-h span{padding:.4em .85em;border-radius:99px;background:var(--violeta);color:#fff;font-weight:700;font-size:max(11px,calc(1.05*var(--u)));letter-spacing:.03em}
 .capas-h span:nth-child(2){background:var(--noche)}
+.capas-h i{font-style:normal;font-weight:500;opacity:.8;text-transform:none;letter-spacing:0;margin-left:.3em}
 .par{font-weight:700;font-size:max(14px,calc(1.6*var(--u)));letter-spacing:-.01em;line-height:1.2}
 .btn-comparar{justify-self:start;min-height:50px;padding:0 calc(2.4*var(--u));background:var(--violeta);font-size:max(14px,calc(1.35*var(--u)));box-shadow:0 12px 28px rgba(105,94,222,.38)}
 .btn-comparar.invita{animation:llama-vio 1.9s ease-in-out infinite}
@@ -420,7 +421,7 @@ em{font-style:normal;color:var(--violeta)}
   .nuevo,.act-cab .nuevo{font-size:11px}
   .opc{min-height:40px;padding:.55em 1em}
   .paso-h:not(.actual):not(.hecho) .opcs{display:none}
-  .chips.grandes .chip{font-size:12px;padding:.4em .8em}.celda[data-nombre="incluye"] .chips.grandes{gap:5px}.celda[data-nombre="incluye"] .lam{gap:12px}
+  .chips.grandes .chip{font-size:12px;padding:.4em .8em}.celda[data-nombre="incluye"] .chips.grandes{gap:4px}.celda[data-nombre="incluye"] .chips.grandes .chip{padding:.3em .75em}.celda[data-nombre="incluye"] .incl .crd{gap:10px;padding:12px}.celda[data-nombre="incluye"] .lam{gap:12px}
   .celda[data-nombre="incluye"] .lam>.nota{display:none}
   /* hoja 6: el WhatsApp pasa a ser una tarjeta, sin el celular entero */
   .celda[data-nombre="mensaje"] .cel{height:auto;aspect-ratio:auto;width:100%;padding:6px;border-radius:22px;animation:none}
@@ -430,10 +431,18 @@ em{font-style:normal;color:var(--violeta)}
   .celda[data-nombre="mensaje"] .wa-chat{flex:none;padding:10px 12px 12px}
   .celda[data-nombre="mensaje"] .lam>.mid .nota,.celda[data-nombre="mensaje"] .wa-bots{display:none}
   .datos .chip{font-size:11.5px;padding:.45em .8em}
-  .res-dx .res-num{display:none}.es-deenex .paso-h{padding:7px 12px}
+  .res-dx .res-num,.res-dx .veredicto.si{display:none}.es-deenex .paso-h{padding:7px 12px}
   .celda[data-nombre="club"] .cel{height:min(492px,138cqw)}
-  .celda[data-nombre="incluye"] .t{font-size:6.2cqw}
+  .celda[data-nombre="incluye"] .t{font-size:5.8cqw}
   .chips.grandes{gap:6px}.incl .crd{gap:12px;padding:14px}.incl-parte{gap:8px}.incl-parte+.incl-parte{padding-top:12px}
+}
+/* celulares bajos (iPhone SE y similares): se esconde lo menos importante para que nada pida deslizar */
+@container escena (max-aspect-ratio:1/1) and (max-height:610px){
+  .pilares{display:none}
+  .celda[data-nombre="club"] .cel{height:min(395px,108cqw)}
+  .celda[data-nombre="club"] .bene-club li:nth-child(3),.celda[data-nombre="club"] .dato-club{display:none}
+  .celda[data-nombre="mensaje"] .pista-t{display:none}
+  .celda[data-nombre="incluye"] .crd .nota{display:none}
 }
 @media (max-width:640px){.ptos{display:none}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -536,14 +545,14 @@ em{font-style:normal;color:var(--violeta)}
         <div class="herr sube" style="--k:2">
           <div class="herr-top"><i></i><i></i><i></i><span class="mk-t">Campañas · Nueva campaña</span><span class="dx-t">Algunas de las cosas que hacemos</span></div>
           <ol class="pasos-h" id="pasos-h">
-            <li class="paso-h actual" style="--p:0"><span class="num">1</span><div><p class="preg">¿A quién le escribís?</p><p class="dx-tit">Segmento con datos</p><div class="opcs"><button type="button" class="opc">A todos</button><button type="button" class="opc">No vienen hace 30 días</button><button type="button" class="opc">Los que más gastan</button></div><p class="elegido"></p><p class="dx-r">Nuestros científicos de datos analizan qué tipo de clientes tiene tu marca y arman el segmento.</p></div></li>
-            <li class="paso-h" style="--p:1"><span class="num">2</span><div><p class="preg">¿Qué beneficio le das?</p><p class="dx-tit">Beneficio exclusivo</p><div class="opcs"><button type="button" class="opc">10% off</button><button type="button" class="opc">15% off</button><button type="button" class="opc">Envío gratis</button></div><p class="elegido"></p><p class="dx-r">Sale de los patrones de consumo y de comportamiento. Los topes los definimos con vos.</p></div></li>
-            <li class="paso-h" style="--p:2"><span class="num">3</span><div><p class="preg">¿Cuándo la mandás?</p><p class="dx-tit">Campaña de punta a punta</p><div class="opcs"><button type="button" class="opc">Hoy 12 h</button><button type="button" class="opc">Viernes 20 h</button><button type="button" class="opc">Domingo 11 h</button></div><p class="elegido"></p><p class="dx-r">Con todos los datos, la lanzamos en su momento y la medimos contra el grupo de control.</p></div></li>
+            <li class="paso-h actual" style="--p:0"><span class="num">1</span><div><p class="preg">¿A quién le escribís?</p><p class="dx-tit">Elegimos a quién escribirle</p><div class="opcs"><button type="button" class="opc">A todos</button><button type="button" class="opc">No vienen hace 30 días</button><button type="button" class="opc">Los que más gastan</button></div><p class="elegido"></p><p class="dx-r">Nuestros científicos de datos ven qué tipo de clientes tenés y eligen a quién le conviene escribirle.</p></div></li>
+            <li class="paso-h" style="--p:1"><span class="num">2</span><div><p class="preg">¿Qué beneficio le das?</p><p class="dx-tit">Un beneficio para cada uno</p><div class="opcs"><button type="button" class="opc">10% off</button><button type="button" class="opc">15% off</button><button type="button" class="opc">Envío gratis</button></div><p class="elegido"></p><p class="dx-r">Sale de lo que cada cliente compra y de cuándo lo compra. Hasta cuánto descontar, lo decidís vos.</p></div></li>
+            <li class="paso-h" style="--p:2"><span class="num">3</span><div><p class="preg">¿Cuándo la mandás?</p><p class="dx-tit">Lo mandamos y lo medimos</p><div class="opcs"><button type="button" class="opc">Hoy 12 h</button><button type="button" class="opc">Viernes 20 h</button><button type="button" class="opc">Domingo 11 h</button></div><p class="elegido"></p><p class="dx-r">Le llega justo cuando suele comprar, y te mostramos cuánto vendió de verdad.</p></div></li>
           </ol>
         </div>
         <div class="res sube" style="--k:3" aria-live="polite">
           <div class="res-mk"><p class="rot">Tu campaña <span id="sim-paso" class="paso-pill">paso 1 de 3</span></p><ol class="log" id="sim-log"><li class="log-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H5M11 6l-6 6 6 6"/></svg><div><b>Elegí una opción en cada paso</b><span>Lo que elijas va a aparecer acá.</span></div></li></ol><p class="veredicto no" id="sim-veredicto" hidden><b class="v-tit">No se puede pretender que una cadena gestione lo más importante sola.</b></p></div>
-          <div class="res-dx"><p class="res-num"><b>1</b><span>reunión por mes, para ver resultados y decidir juntos</span></p><p class="veredicto si">¿Cuánto vendió? <b>Medido contra el grupo de control.</b></p><div class="capas-h"><span>Deenex Growth</span><span>Canal propio</span><span>Deenex Activa</span></div><p class="par">Lo único que te pedimos: <em>trabajar a la par.</em></p><p class="nota"><b>Por eso trabajamos solo con cadenas y franquicias.</b></p></div>
+          <div class="res-dx"><p class="res-num"><b>1</b><span>reunión por mes, para ver resultados y decidir juntos</span></p><p class="veredicto si">¿Cuánto vendió? <b>Te lo mostramos con números reales.</b></p><div class="capas-h"><span>Growth <i>te trae clientes nuevos</i></span><span>Canal propio <i>tu app y tu web</i></span><span>Activa <i>los hace volver</i></span></div><p class="par">Lo único que te pedimos: <em>trabajar a la par.</em></p><p class="nota"><b>Por eso trabajamos solo con cadenas y franquicias.</b></p></div>
           <button type="button" class="btn btn-comparar invita" id="comparar" hidden>Ahora, con Deenex</button>
         </div>
       </div>
@@ -598,9 +607,9 @@ em{font-style:normal;color:var(--violeta)}
       <div class="mid canales">
         <div class="texto">
           <p class="ojo sube" style="--k:0">Paso 1 · Canal propio</p>
-          <h2 class="t sube" style="--k:1">Todos tus canales, <em>un solo lugar.</em></h2>
-          <p class="sub sube" style="--k:2">Cada pedido deja <b>quién compró, qué y cuándo.</b></p>
-          <p class="red-cuenta sube" style="--k:4" id="red-cuenta" aria-live="polite">0 de 6 canales</p>
+          <h2 class="t sube" style="--k:1">Todos tus pedidos, <em>en un solo lugar.</em></h2>
+          <p class="sub sube" style="--k:2">Salón, delivery, app o web: cada pedido te deja <b>quién compró, qué y cuándo.</b></p>
+          <p class="red-cuenta sube" style="--k:4" id="red-cuenta" aria-live="polite">0 de 6 conectados</p>
           <button type="button" class="btn sube" style="--k:5" id="prender">Conectar todos</button>
         </div>
         <div class="red sube" style="--k:3" id="red">
@@ -615,7 +624,7 @@ em{font-style:normal;color:var(--violeta)}
           <div class="nucleo"><svg class="logo" viewBox="0 0 692 138" role="img" aria-label="Deenex"><use href="#deenex"/></svg><small>tus clientes, en un lugar</small></div>
           <button type="button" class="canal" aria-pressed="false" style="--x:50%;--y:10%;--k:0">App propia</button>
           <button type="button" class="canal" aria-pressed="false" style="--x:86%;--y:30%;--k:1">Delivery</button>
-          <button type="button" class="canal" aria-pressed="false" style="--x:86%;--y:70%;--k:2">Take away</button>
+          <button type="button" class="canal" aria-pressed="false" style="--x:86%;--y:70%;--k:2">Para llevar</button>
           <button type="button" class="canal" aria-pressed="false" style="--x:50%;--y:90%;--k:3">Web de pedidos</button>
           <button type="button" class="canal" aria-pressed="false" style="--x:14%;--y:70%;--k:4">Salón con QR</button>
           <button type="button" class="canal" aria-pressed="false" style="--x:14%;--y:30%;--k:5">Club de socios</button>
@@ -632,7 +641,7 @@ em{font-style:normal;color:var(--violeta)}
         <div class="texto">
           <p class="ojo sube" style="--k:0">Paso 2 · Los hacemos volver</p>
           <h2 class="t sube" style="--k:1">Cada compra <em>suma.</em></h2>
-          <p class="sub sube" style="--k:2">Puntos, cashback y beneficios con tu marca: <b>un motivo para volver.</b></p>
+          <p class="sub sube" style="--k:2">Puntos, descuentos y regalos con tu marca: <b>un motivo para volver.</b></p>
           <p class="nota sube" style="--k:3">Ejemplo. Tocá «Sumar una compra».</p>
         </div>
         <div class="cel">
@@ -648,7 +657,7 @@ em{font-style:normal;color:var(--violeta)}
               </div>
               <div class="dato-club"><small>Lo que más pedís</small><strong>Milanesa napolitana</strong></div>
               <p class="app-tit">Tus beneficios</p>
-              <ul class="bene-club"><li>Cashback en cada compra</li><li>Regalo de cumpleaños</li><li>Envío gratis los martes</li></ul>
+              <ul class="bene-club"><li>Puntos en cada compra</li><li>Regalo de cumpleaños</li><li>Envío gratis los martes</li></ul>
               <button type="button" class="app-cta invita" id="sumar-compra">Sumar una compra</button>
             </div>
             <p class="aviso-club" id="aviso-club" hidden></p>
@@ -666,7 +675,7 @@ em{font-style:normal;color:var(--violeta)}
         <div class="texto">
           <p class="act-cab sube" style="--k:0"><b class="nuevo">Nuevo</b><span class="ojo">Paso 3 · Lo nuevo de Deenex</span></p>
           <h2 class="t-act sube" style="--k:1">Deenex <em>Activa</em></h2>
-          <p class="sub sube" style="--k:2">La actualización que te da <b>los datos de cada cliente</b>, para hablarle en su momento.</p>
+          <p class="sub sube" style="--k:2">Lo nuevo: conocés <b>a cada cliente</b>, y le escribimos justo cuando le toca volver.</p>
           <div class="chips datos sube" style="--k:3"><span class="chip vio">Cuándo compra</span><span class="chip vio">Qué pide</span><span class="chip vio">Cada cuánto vuelve</span></div>
           <p class="pista-t sube" style="--k:3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11V4.5a1.5 1.5 0 0 1 3 0V10l5 1.2a2 2 0 0 1 1.5 2.3l-.8 4A4 4 0 0 1 13.8 21H12a4 4 0 0 1-3.3-1.8L5.5 14.5a1.5 1.5 0 0 1 2.3-1.9L9 13.5"/></svg>Tocá cada cliente</p>
           <div class="grupos sube" style="--k:4" id="grupos" role="group" aria-label="Clientes de ejemplo">
@@ -698,11 +707,11 @@ em{font-style:normal;color:var(--violeta)}
       <header class="cab"><svg class="logo" viewBox="0 0 692 138" role="img" aria-label="Deenex"><use href="#deenex"/></svg></header>
       <div>
         <p class="ojo sube" style="--k:0">Paso 4 · Comparamos</p>
-        <h2 class="t sube" style="--k:1">Lo medimos contra <em>los que no reciben nada.</em></h2>
+        <h2 class="t sube" style="--k:1">Así sabés <em>cuánto vendió de verdad.</em></h2>
       </div>
       <div class="mid medir">
         <div class="texto">
-          <p class="sub sube" style="--k:2">Una parte, elegida por sorteo, no recibe el mensaje: es el <b>grupo de control.</b></p>
+          <p class="sub sube" style="--k:2">A una parte de los clientes, elegida al azar, no le mandamos nada: es el <b>grupo de control.</b></p>
           <p class="sub sube" style="--k:3">Lo que compran de más los que sí lo recibieron es <b>lo que vendió la campaña.</b></p>
           <button type="button" class="btn sube" style="--k:4" id="sortear">Sortear de nuevo ↻</button>
         </div>
@@ -726,12 +735,12 @@ em{font-style:normal;color:var(--violeta)}
         <div class="crd sube" style="--k:2">
           <div class="incl-parte">
             <p class="rot">1 · Canal propio</p>
-            <div class="chips grandes chicas"><span class="chip suave" style="--k:0">App y web con tu marca</span><span class="chip suave" style="--k:1">Salón y delivery</span><span class="chip suave" style="--k:2">Club de puntos</span><span class="chip suave" style="--k:3">Panel de locales</span><span class="chip suave" style="--k:4">Integraciones</span></div>
+            <div class="chips grandes chicas"><span class="chip suave" style="--k:0">App y web con tu marca</span><span class="chip suave" style="--k:1">Salón y delivery</span><span class="chip suave" style="--k:2">Club de puntos</span><span class="chip suave" style="--k:3">Tus locales en una pantalla</span><span class="chip suave" style="--k:4">Conectado a tu caja</span></div>
           </div>
           <div class="incl-parte">
             <p class="rot">2 · Científicos de datos</p>
             <div class="chips grandes">
-              <span class="chip vio" style="--k:5">Leen a cada cliente</span><span class="chip vio" style="--k:6">Arman cada campaña</span><span class="chip vio" style="--k:7">La lanzan en su momento</span><span class="chip vio" style="--k:8">Te muestran cuánto vendió</span>
+              <span class="chip vio" style="--k:5">Conocen a cada cliente</span><span class="chip vio" style="--k:6">Arman cada campaña</span><span class="chip vio" style="--k:7">La lanzan en su momento</span><span class="chip vio" style="--k:8">Te muestran cuánto vendió</span>
             </div>
           </div>
         </div>
@@ -743,7 +752,7 @@ em{font-style:normal;color:var(--violeta)}
           <p class="nota">Las campañas no las trabajás vos: <b>las arman y las lanzan nuestros científicos de datos.</b></p>
         </div>
       </div>
-      <p class="nota sube" style="--k:4">Se integra con Ayres IT, Odoo y Maxirest. Los datos son tuyos.</p>
+      <p class="nota sube" style="--k:4">Se conecta con tu sistema de caja (Ayres IT, Odoo, Maxirest). Los datos son tuyos.</p>
     </div></div>
   </section>
 
@@ -757,12 +766,12 @@ em{font-style:normal;color:var(--violeta)}
       </div>
       <div class="mid">
         <div class="cobro">
-          <div class="crd fijo sube" style="--k:2"><span class="rot">Fijo mensual</span><strong>La plataforma</strong><span class="nota">App, web, club, panel y soporte.</span></div>
+          <div class="crd fijo sube" style="--k:2"><span class="rot">Fijo mensual</span><strong>La plataforma</strong><span class="nota">App, web, club, pantalla de locales y soporte.</span></div>
           <div class="crd sube" style="--k:3"><span class="rot">Por uso</span><strong>Delivery</strong><span class="nota">Solo los envíos que hagas.</span></div>
-          <div class="crd sube" style="--k:4"><span class="rot">Por uso</span><strong>Campañas de recompra</strong><span class="nota">Las automáticas, solo cuando venden.</span></div>
+          <div class="crd sube" style="--k:4"><span class="rot">Por uso</span><strong>Campañas para que vuelvan</strong><span class="nota">Las automáticas, solo si venden.</span></div>
         </div>
       </div>
-      <div class="chips sube" style="--k:5"><span class="chip">Tus datos son tuyos</span><span class="chip">Sin apagar las apps</span></div>
+      <div class="chips sube" style="--k:5"><span class="chip">Tus datos son tuyos</span><span class="chip">Sin dejar las apps de delivery</span></div>
       <p class="nota sube" style="--k:6">La propuesta exacta, con tus números.</p>
     </div></div>
   </section>
@@ -891,7 +900,7 @@ em{font-style:normal;color:var(--violeta)}
     let on = 0;
     canales.forEach((c, k) => { const p = c.getAttribute('aria-pressed') === 'true'; if (p) on++; flujos[k].classList.toggle('on', p); });
     red.classList.toggle('completa', on === canales.length);
-    $('red-cuenta').textContent = on === canales.length ? 'Los 6 canales, en un solo lugar' : on + ' de ' + canales.length + ' canales';
+    $('red-cuenta').textContent = on === canales.length ? 'Todo en un solo lugar' : on + ' de ' + canales.length + ' conectados';
     $('prender').textContent = on === canales.length ? 'Desconectar' : 'Conectar todos';
   }
   function apagarRed() { canales.forEach(c => c.setAttribute('aria-pressed', 'false')); red.classList.remove('tocada'); pintarRed(); }
@@ -1005,7 +1014,7 @@ em{font-style:normal;color:var(--violeta)}
     comparar.classList.remove('invita');
     merc.classList.add('es-deenex'); tituloDeenex(true);
     comparar.textContent = 'Volver a probar';
-    $('aviso').textContent = 'Con Deenex: nuestros científicos de datos arman el segmento, el beneficio exclusivo sale de los patrones de consumo con topes definidos con vos, y la campaña se lanza y se mide de punta a punta contra el grupo de control.';
+    $('aviso').textContent = 'Con Deenex: nuestros científicos de datos eligen a quién escribirle, arman un beneficio para cada uno, se lo mandan cuando suele comprar y te muestran cuánto vendió.';
   });
 
   pintarClub(); pintarRed();
