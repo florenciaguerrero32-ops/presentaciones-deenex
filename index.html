@@ -196,7 +196,12 @@ em{font-style:normal;color:var(--violeta)}
 .es-deenex .res-dx{transition-delay:.6s}
 .res-mk{justify-content:flex-start!important}
 .log{display:flex;flex-direction:column;gap:calc(.7*var(--u))}
-.log-hint{font-size:max(12px,calc(1.2*var(--u)));color:var(--apagado);line-height:1.4}
+.log-hint{display:flex;align-items:center;gap:calc(1.2*var(--u));padding:calc(1.6*var(--u)) calc(1.8*var(--u));border-radius:calc(1.4*var(--u));border:2px dashed var(--violeta);background:rgba(105,94,222,.09);color:var(--violeta);animation:late-pista 2.2s ease-in-out infinite}
+.log-hint svg{--rot:0deg;width:calc(3.2*var(--u));min-width:28px;height:auto;flex:none;animation:empuja 1.2s ease-in-out infinite}
+.log-hint b{display:block;font-size:max(15px,calc(1.75*var(--u)));line-height:1.2;color:var(--noche)}
+.log-hint span{display:block;margin-top:.3em;font-size:max(12px,calc(1.15*var(--u)));font-weight:500;color:var(--violeta2)}
+.paso-pill{display:inline-block;margin-left:.6em;padding:.25em .7em;border-radius:99px;background:var(--noche);color:#fff;letter-spacing:.06em}
+.paso-h.actual .opc{animation:respira-opc 2s ease-in-out infinite}.paso-h.actual .opc:nth-child(2){animation-delay:.25s}.paso-h.actual .opc:nth-child(3){animation-delay:.5s}
 .log-i{padding:calc(.85*var(--u)) calc(1.1*var(--u));border-radius:calc(1*var(--u));background:#fff;border:1px solid var(--linea);animation:brota .4s var(--rebote) both}
 .log-cab{display:flex;align-items:center;gap:.55em;flex-wrap:wrap}
 .log-q{font-size:max(10.5px,calc(.9*var(--u)));font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--apagado)}
@@ -378,6 +383,9 @@ em{font-style:normal;color:var(--violeta)}
 @keyframes respira{0%,100%{border-color:#CFC8E3}50%{border-color:var(--violeta)}}
 @keyframes fluye{to{stroke-dashoffset:-3.6}}
 @keyframes destello{0%{filter:drop-shadow(0 18px 34px rgba(105,94,222,0))}35%{filter:drop-shadow(0 0 calc(5*var(--u)) rgba(124,112,240,.95))}100%{filter:drop-shadow(0 18px 34px rgba(105,94,222,.45))}}
+@keyframes empuja{0%,100%{transform:rotate(var(--rot)) translateX(0)}50%{transform:rotate(var(--rot)) translateX(-7px)}}
+@keyframes late-pista{0%,100%{border-color:var(--violeta);box-shadow:0 0 0 0 rgba(105,94,222,.28)}50%{border-color:#A79DFF;box-shadow:0 0 0 .55em rgba(105,94,222,0)}}
+@keyframes respira-opc{0%,100%{border-color:#BDB6DA}50%{border-color:var(--violeta)}}
 @keyframes barrido{0%{left:-25%;opacity:0}15%{opacity:1}100%{left:110%;opacity:0}}
 @keyframes llama-vio{0%,100%{box-shadow:0 12px 28px rgba(105,94,222,.38),0 0 0 0 rgba(105,94,222,.5)}50%{box-shadow:0 12px 28px rgba(105,94,222,.38),0 0 0 .6em rgba(105,94,222,0)}}
 @keyframes toca{50%{transform:translateY(4px) scale(.9)}}
@@ -390,7 +398,7 @@ em{font-style:normal;color:var(--violeta)}
   .demo,.medir,.incl,.cobro,.somos,.canales{grid-template-columns:minmax(0,1fr)}
   .marcas .logos-resto{grid-template-columns:repeat(2,minmax(0,1fr))}
   .sim{grid-template-columns:minmax(0,1fr);gap:14px}.res{gap:12px}.res-num b{font-size:9cqw}.res>div{justify-content:flex-start;gap:8px}.btn-comparar{justify-self:stretch;min-height:46px}
-  .paso-h{padding:9px 12px;gap:10px}.herr-top{padding:8px 12px}.preg{margin-bottom:.4em}.veredicto{padding:8px 12px}.res-num{flex-direction:row;align-items:baseline;gap:8px}.log-i{padding:8px 10px}
+  .paso-h{padding:9px 12px;gap:10px}.herr-top{padding:8px 12px}.preg{margin-bottom:.4em}.veredicto{padding:8px 12px}.res-num{flex-direction:row;align-items:baseline;gap:8px}.log-i{padding:8px 10px}.log-hint{padding:12px 14px}.log-hint svg{--rot:90deg;min-width:24px}
   .listo:not(.es-deenex) .herr{display:none}.res-dx{display:none}.es-deenex .res-dx{display:flex}.es-deenex .res-mk{display:none}
   .dx-tit::after{display:none}.es-deenex .dx-r{line-height:1.35}.es-deenex .paso-h{padding:8px 12px}.res>div{gap:6px}.es-deenex .res-num b{font-size:8cqw}
   .cifra{font-size:26cqw}
@@ -508,7 +516,7 @@ em{font-style:normal;color:var(--violeta)}
           </ol>
         </div>
         <div class="res sube" style="--k:3" aria-live="polite">
-          <div class="res-mk"><p class="rot">Tu campaña · <span id="sim-paso">paso 1 de 3</span></p><ol class="log" id="sim-log"><li class="log-hint">Tocá una opción en cada paso: lo que elijas aparece acá.</li></ol><p class="veredicto no" id="sim-veredicto" hidden>Todo por intuición. Sin una lectura de los datos, no hay una dirección clara. <b>¿Cuánto vendió? No se puede medir.</b><span class="t-ve">Tardaste <span id="sim-tiempo">0:00</span>. Y se repite cada semana, en cada local.</span></p></div>
+          <div class="res-mk"><p class="rot">Tu campaña <span id="sim-paso" class="paso-pill">paso 1 de 3</span></p><ol class="log" id="sim-log"><li class="log-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H5M11 6l-6 6 6 6"/></svg><div><b>Elegí una opción en cada paso</b><span>Lo que elijas va a aparecer acá.</span></div></li></ol><p class="veredicto no" id="sim-veredicto" hidden>Todo por intuición. Sin una lectura de los datos, no hay una dirección clara. <b>¿Cuánto vendió? No se puede medir.</b><span class="t-ve">Tardaste <span id="sim-tiempo">0:00</span>. Y se repite cada semana, en cada local.</span></p></div>
           <div class="res-dx"><p class="res-num"><b>1</b><span>reunión por mes, para ver resultados y decidir juntos</span></p><p class="veredicto si">¿Cuánto vendió? <b>Medido contra el grupo de control.</b></p><div class="capas-h"><span>Deenex Growth</span><span>Canal propio</span><span>Deenex Activa</span></div><p class="par">Lo único que te pedimos: <em>trabajar a la par.</em></p></div>
           <button type="button" class="btn btn-comparar invita" id="comparar" hidden>Ahora, con Deenex</button>
         </div>
@@ -929,6 +937,7 @@ em{font-style:normal;color:var(--violeta)}
   // hoja 2 · probalo como hoy y después, con Deenex
   const merc = $('mercado'), comparar = $('comparar'), pasosH = [...merc.querySelectorAll('.paso-h')];
   const QUE = ['A quién', 'Beneficio', 'Cuándo'];
+  const PISTA = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H5M11 6l-6 6 6 6"/></svg><div><b>Elegí una opción en cada paso</b><span>Lo que elijas va a aparecer acá.</span></div>';
   const PROBLEMA = ['Sin leer qué tipo de clientes tiene tu marca.', 'Sin datos de qué lo hace volver ni de cuánto te cuesta.', 'La misma hora para todos, sin saber cuándo compra cada uno.'];
   let pasoSim = 0, t0 = performance.now();
   function tituloDeenex(on) {
@@ -940,7 +949,7 @@ em{font-style:normal;color:var(--violeta)}
     merc.classList.remove('listo', 'es-deenex'); tituloDeenex(false);
     pasosH.forEach((li, k) => { li.classList.toggle('actual', k === 0); li.classList.remove('hecho'); li.querySelector('.elegido').textContent = ''; });
     $('sim-paso').textContent = 'paso 1 de 3';
-    const pista = document.createElement('li'); pista.className = 'log-hint'; pista.textContent = 'Tocá una opción en cada paso: lo que elijas aparece acá.';
+    const pista = document.createElement('li'); pista.className = 'log-hint'; pista.innerHTML = PISTA;
     $('sim-log').replaceChildren(pista);
     $('sim-veredicto').hidden = true;
     comparar.hidden = true; comparar.textContent = 'Ahora, con Deenex'; comparar.classList.add('invita');
