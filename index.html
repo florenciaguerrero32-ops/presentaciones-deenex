@@ -208,6 +208,7 @@ em{font-style:normal;color:var(--violeta)}
 .log-cab b{font-size:max(13px,calc(1.3*var(--u)));font-weight:700}
 .intu{margin-left:auto;padding:.2em .7em;border-radius:99px;background:#FFF0E3;color:#B4540A;font-size:max(10.5px,calc(.9*var(--u)));font-weight:700;letter-spacing:.04em}
 .log-p{margin-top:.3em;font-size:max(12px,calc(1.1*var(--u)));line-height:1.35;color:var(--apagado)}
+.veredicto .v-tit{margin:0 0 .35em;font-size:1.12em;line-height:1.25;color:var(--noche)}
 .veredicto .t-ve{display:block;margin-top:.5em;font-size:.85em;color:var(--apagado)}
 .veredicto.no{border-color:#F3C9A6;background:#FFF8F2}
 .res-num{display:flex;flex-direction:column;gap:.3em}
@@ -516,7 +517,7 @@ em{font-style:normal;color:var(--violeta)}
           </ol>
         </div>
         <div class="res sube" style="--k:3" aria-live="polite">
-          <div class="res-mk"><p class="rot">Tu campaña <span id="sim-paso" class="paso-pill">paso 1 de 3</span></p><ol class="log" id="sim-log"><li class="log-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H5M11 6l-6 6 6 6"/></svg><div><b>Elegí una opción en cada paso</b><span>Lo que elijas va a aparecer acá.</span></div></li></ol><p class="veredicto no" id="sim-veredicto" hidden>Todo por intuición. Sin una lectura de los datos, no hay una dirección clara. <b>¿Cuánto vendió? No se puede medir.</b><span class="t-ve">Tardaste <span id="sim-tiempo">0:00</span>. Y se repite cada semana, en cada local.</span></p></div>
+          <div class="res-mk"><p class="rot">Tu campaña <span id="sim-paso" class="paso-pill">paso 1 de 3</span></p><ol class="log" id="sim-log"><li class="log-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H5M11 6l-6 6 6 6"/></svg><div><b>Elegí una opción en cada paso</b><span>Lo que elijas va a aparecer acá.</span></div></li></ol><p class="veredicto no" id="sim-veredicto" hidden><b class="v-tit">No se puede pretender que gestiones los datos solo.</b>Todo queda a la intuición y sin una dirección clara. <b>¿Cuánto vendió? No se puede medir.</b><span class="t-ve">Y se repite cada semana, en cada local.</span></p></div>
           <div class="res-dx"><p class="res-num"><b>1</b><span>reunión por mes, para ver resultados y decidir juntos</span></p><p class="veredicto si">¿Cuánto vendió? <b>Medido contra el grupo de control.</b></p><div class="capas-h"><span>Deenex Growth</span><span>Canal propio</span><span>Deenex Activa</span></div><p class="par">Lo único que te pedimos: <em>trabajar a la par.</em></p></div>
           <button type="button" class="btn btn-comparar invita" id="comparar" hidden>Ahora, con Deenex</button>
         </div>
@@ -972,8 +973,6 @@ em{font-style:normal;color:var(--violeta)}
     anotar(k, b.textContent);
     pasoSim++;
     if (pasoSim < pasosH.length) { pasosH[pasoSim].classList.add('actual'); $('sim-paso').textContent = 'paso ' + (pasoSim + 1) + ' de 3'; return; }
-    const seg = Math.round((performance.now() - t0) / 1000);
-    $('sim-tiempo').textContent = Math.floor(seg / 60) + ':' + String(seg % 60).padStart(2, '0');
     $('sim-paso').textContent = 'lista';
     $('sim-veredicto').hidden = false;
     merc.classList.add('listo'); comparar.hidden = false;
