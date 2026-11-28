@@ -93,7 +93,7 @@ em{font-style:normal;color:var(--violeta)}
 
 /* ===== la presentación ===== */
 .deck{position:fixed;inset:0;z-index:2;display:grid;grid-template-rows:minmax(0,1fr) auto;background:var(--marco);padding-top:calc(14px + env(safe-area-inset-top,0px));padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
-.escena{position:relative;overflow:hidden;min-height:0;container-type:size;container-name:escena;border-radius:28px}
+.escena{position:relative;overflow:hidden;overflow:clip;min-height:0;container-type:size;container-name:escena;border-radius:28px}
 .pista{display:flex;height:100%;transform:translateX(calc(var(--i,0)*-100%));transition:transform .7s var(--curva)}
 .celda{flex:0 0 100%;min-width:0;height:100%;display:grid;place-items:center}
 .hoja{--u:1cqw;position:relative;container-type:inline-size;width:min(100cqw,100cqh*1.6,1500px);aspect-ratio:16/10;border-radius:28px;overflow:hidden;isolation:isolate;box-shadow:0 1px 2px rgba(30,26,61,.04),0 16px 44px rgba(30,26,61,.12)}
@@ -143,6 +143,49 @@ em{font-style:normal;color:var(--violeta)}
 .cambio-f .flecha svg{width:calc(2.2*var(--u));min-width:18px;height:auto}
 .cambio-f .con{font-weight:700;display:flex;gap:.6em;align-items:baseline}
 .cambio-f .con::before{content:"";width:.55em;height:.55em;border-radius:50%;background:var(--violeta);flex:none;transform:translateY(-.1em)}
+
+/* hoja 2 · el mercado y Deenex de punta a punta */
+.merc{align-content:center;gap:calc(1.4*var(--u))}
+.t-doble{display:grid}.t-doble>span{grid-area:1/1;transition:opacity .45s var(--curva),transform .45s var(--curva)}
+.t-doble .dx,.stat .dx{opacity:0;transform:translateY(10px)}
+.es-deenex .t-doble .mk{opacity:0;transform:translateY(-10px)}
+.es-deenex .t-doble .dx{opacity:1;transform:none;transition-delay:.25s}
+.barra{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));column-gap:calc(1.8*var(--u));transition:column-gap .7s var(--curva),filter .6s}
+.pieza{position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:.8em;min-width:0;min-height:calc(10.5*var(--u));padding:calc(1.2*var(--u)) calc(1.3*var(--u));border-radius:calc(1.4*var(--u));background:#fff;border:1.5px dashed #CFC8E3;color:var(--noche);transform:rotate(var(--r)) translateY(var(--y));transition:transform .7s var(--rebote),border-radius .6s var(--curva),border-color .4s,color .4s .2s}
+.pieza::before{content:"";position:absolute;inset:-1.5px;border-radius:inherit;background:linear-gradient(90deg,#33269E,var(--violeta) 50%,#9D93F7);background-size:500% 100%;background-position:var(--bp) 0;opacity:0;transition:opacity .5s .2s}
+.pieza>*{position:relative;z-index:1}
+.pieza .rot{transition:color .4s .2s}
+.cara{display:grid}.cara>span{grid-area:1/1;display:flex;flex-direction:column;align-items:flex-start;gap:.55em;transition:opacity .35s,transform .45s var(--curva)}
+.cara strong{font-size:max(13px,calc(1.45*var(--u)));font-weight:700;line-height:1.15}
+.cara .dx{opacity:0;transform:translateY(8px)}
+.vos{font-style:normal;font-size:max(10.5px,calc(.95*var(--u)));font-weight:700;padding:.3em .75em;border-radius:99px;background:var(--noche);color:#fff;white-space:nowrap}
+.es-deenex .barra{column-gap:0;filter:drop-shadow(0 18px 34px rgba(105,94,222,.45));animation:destello 1.5s .45s both}
+.es-deenex .pieza{transform:none;border-color:transparent;border-radius:0;color:#fff}
+.es-deenex .pieza:first-child{border-radius:calc(1.4*var(--u)) 0 0 calc(1.4*var(--u))}
+.es-deenex .pieza:last-child{border-radius:0 calc(1.4*var(--u)) calc(1.4*var(--u)) 0}
+.es-deenex .pieza::before{opacity:1}
+.es-deenex .pieza .rot{color:rgba(255,255,255,.72)}
+.es-deenex .cara .mk{opacity:0;transform:translateY(-8px)}
+.es-deenex .cara .dx{opacity:1;transform:none;transition-delay:.45s}
+.barra::after{content:"";position:absolute;z-index:3;top:0;bottom:0;left:-25%;width:20%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.65),transparent);transform:skewX(-18deg);opacity:0;pointer-events:none}
+.es-deenex .barra::after{animation:barrido 1.1s .7s var(--curva) both}
+.capas{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin-top:calc(-.6*var(--u))}
+.capa{position:relative;padding-top:calc(1.3*var(--u));text-align:center;font-weight:700;font-size:max(11px,calc(1.15*var(--u)));letter-spacing:.08em;text-transform:uppercase;color:var(--violeta2);white-space:nowrap;opacity:0;transform:translateY(-8px);transition:opacity .4s,transform .5s var(--rebote)}
+.capa::before{content:"";position:absolute;left:6%;right:6%;top:0;height:calc(.8*var(--u));border:2px solid var(--violeta);border-top:0;border-radius:0 0 8px 8px}
+.capa-canal{color:var(--apagado)}.capa-canal::before{border-color:var(--claro)}
+.capa-growth{grid-column:1}.capa-canal{grid-column:2}.capa-act{grid-column:3 / span 3}
+.es-deenex .capa{opacity:1;transform:none;transition-delay:calc(1s + var(--d)*.12s)}
+.marcador{display:grid;grid-template-columns:auto auto minmax(0,1fr);align-items:end;gap:calc(3.4*var(--u));margin-top:calc(.8*var(--u))}
+.stat{display:grid}.stat>div{grid-area:1/1;display:flex;flex-direction:column;gap:.25em;transition:opacity .4s,transform .55s var(--rebote)}
+.stat b{font-family:var(--titulo);font-weight:300;font-size:calc(4.6*var(--u));line-height:1;letter-spacing:-.03em;color:var(--noche)}
+.stat .dx b{color:var(--violeta)}
+.stat span{font-size:max(12px,calc(1.15*var(--u)));color:var(--apagado)}
+.es-deenex .stat .mk{opacity:0;transform:scale(1.15)}
+.es-deenex .stat .dx{opacity:1;transform:none;transition-delay:.55s}
+.btn-comparar{justify-self:end;align-self:center;min-height:50px;padding:0 calc(2.4*var(--u));background:var(--violeta);font-size:max(14px,calc(1.35*var(--u)));box-shadow:0 12px 28px rgba(105,94,222,.38)}
+.btn-comparar.invita{animation:llama-vio 1.9s ease-in-out infinite}
+.solo-dx{font-size:max(13px,calc(1.35*var(--u)));opacity:0;transform:translateY(6px);transition:opacity .4s,transform .4s var(--curva)}
+.es-deenex .solo-dx{opacity:1;transform:none;transition-delay:1.3s}
 
 /* hoja 3 · quiénes somos */
 .somos{grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr);gap:calc(3.6*var(--u))}
@@ -300,6 +343,9 @@ em{font-style:normal;color:var(--violeta)}
 @keyframes late{0%,60%,100%{border-color:rgba(255,255,255,.9)}25%{border-color:var(--brillo)}}
 @keyframes respira{0%,100%{border-color:#CFC8E3}50%{border-color:var(--violeta)}}
 @keyframes fluye{to{stroke-dashoffset:-3.6}}
+@keyframes destello{0%{filter:drop-shadow(0 18px 34px rgba(105,94,222,0))}35%{filter:drop-shadow(0 0 calc(5*var(--u)) rgba(124,112,240,.95))}100%{filter:drop-shadow(0 18px 34px rgba(105,94,222,.45))}}
+@keyframes barrido{0%{left:-25%;opacity:0}15%{opacity:1}100%{left:110%;opacity:0}}
+@keyframes llama-vio{0%,100%{box-shadow:0 12px 28px rgba(105,94,222,.38),0 0 0 0 rgba(105,94,222,.5)}50%{box-shadow:0 12px 28px rgba(105,94,222,.38),0 0 0 .6em rgba(105,94,222,0)}}
 @keyframes toca{50%{transform:translateY(4px) scale(.9)}}
 
 /* celular y pantallas angostas: la hoja ocupa todo y las columnas se apilan */
@@ -309,6 +355,13 @@ em{font-style:normal;color:var(--violeta)}
   .t{font-size:7cqw}.t-act{font-size:8.4cqw;white-space:normal}.ante,.vio{font-size:6cqw}.gigante{font-size:14cqw;white-space:normal}
   .demo,.medir,.incl,.cobro,.somos,.canales{grid-template-columns:minmax(0,1fr)}
   .marcas .logos-resto{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .barra{grid-template-columns:minmax(0,1fr);row-gap:10px}.es-deenex .barra{row-gap:0}
+  .barra{row-gap:8px}.pieza{min-height:0;flex-direction:row;align-items:center;padding:9px 12px;gap:10px;transform:rotate(calc(var(--r)*.45))}
+  .pieza::before{background:linear-gradient(180deg,#33269E,var(--violeta) 50%,#9D93F7);background-size:100% 500%;background-position:0 var(--bp)}
+  .cara>span{flex-direction:row;align-items:center;justify-content:flex-end;gap:8px;text-align:right}.cara strong{font-size:13px}
+  .es-deenex .pieza:first-child{border-radius:14px 14px 0 0}.es-deenex .pieza:last-child{border-radius:0 0 14px 14px}
+  .capas{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}.capa{padding:5px 10px;border-radius:99px;background:rgba(105,94,222,.12);font-size:11px}.capa::before{display:none}
+  .marcador{grid-template-columns:1fr 1fr;gap:16px}.btn-comparar{grid-column:1 / -1;justify-self:stretch;order:-1}.stat b{font-size:9cqw}
   .cifra{font-size:26cqw}
   .red{width:100%}.canal{font-size:11px;padding:6px 10px}.nucleo{width:30%}.nucleo small{display:none}
   .cel{height:min(560px,150cqw);margin-inline:auto}.pant{font-size:12.5px}.cel::after{top:14px;height:16px}
@@ -406,22 +459,30 @@ em{font-style:normal;color:var(--violeta)}
     </div></div>
   </section>
 
-  <!-- 2 · EL PROBLEMA -->
-  <section class="celda" aria-label="El problema">
-    <div class="hoja cla"><div class="lam">
+  <!-- 2 · EL MERCADO: todos dan la herramienta y el trabajo es tuyo; Deenex, de punta a punta (sin nombrar a nadie) -->
+  <section class="celda" aria-label="El mercado" data-nombre="mercado">
+    <div class="hoja cla" id="mercado"><div class="lam">
       <header class="cab"><svg class="logo" viewBox="0 0 692 138" role="img" aria-label="Deenex"><use href="#deenex"/></svg></header>
       <div>
-        <p class="ojo sube" style="--k:0">El problema</p>
-        <h2 class="t sube" style="--k:1">Cada venta parece <em>la primera.</em></h2>
+        <p class="ojo sube" style="--k:0">El mercado</p>
+        <h2 class="t t-doble sube" style="--k:1"><span class="mk">Todos te dan una herramienta. <em>El trabajo es tuyo.</em></span><span class="dx" aria-hidden="true">Deenex lo resuelve <em>de punta a punta.</em></span></h2>
       </div>
-      <div class="mid">
-        <ul class="cambios">
-          <li class="cambio-f cabecera sube" style="--k:2"><span class="rot">Hoy</span><span></span><span class="rot">Con Deenex</span></li>
-          <li class="cambio-f sube" style="--k:3"><span class="hoy">Clientes de la app, que no sabés quiénes son.</span><span class="flecha"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-flecha"/></svg></span><span class="con">Clientes tuyos, con nombre y contacto.</span></li>
-          <li class="cambio-f sube" style="--k:4"><span class="hoy">La misma promo para todos por igual.</span><span class="flecha"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-flecha"/></svg></span><span class="con">A cada uno, su mensaje según cómo compra.</span></li>
-          <li class="cambio-f sube" style="--k:5"><span class="hoy">La venta sube o baja y no sabés por qué.</span><span class="flecha"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-flecha"/></svg></span><span class="con">Sabés cuánto vendió cada campaña.</span></li>
-        </ul>
+      <div class="mid merc">
+        <div class="barra sube" style="--k:2">
+          <div class="pieza" style="--r:-2.2deg;--y:5px;--bp:0%"><span class="rot">Adquisición</span><span class="cara"><span class="mk"><strong>Agencia</strong><i class="vos">Lo hacés vos</i></span><span class="dx"><strong>Clientes nuevos</strong></span></span></div>
+          <div class="pieza" style="--r:1.6deg;--y:-4px;--bp:25%"><span class="rot">Pedidos</span><span class="cara"><span class="mk"><strong>App de pedidos</strong><i class="vos">Lo hacés vos</i></span><span class="dx"><strong>Tu app y tu web</strong></span></span></div>
+          <div class="pieza" style="--r:-1.2deg;--y:3px;--bp:50%"><span class="rot">Datos</span><span class="cara"><span class="mk"><strong>CRM</strong><i class="vos">Lo hacés vos</i></span><span class="dx"><strong>Cada cliente</strong></span></span></div>
+          <div class="pieza" style="--r:2deg;--y:-5px;--bp:75%"><span class="rot">Campañas</span><span class="cara"><span class="mk"><strong>Mensajería</strong><i class="vos">Lo hacés vos</i></span><span class="dx"><strong>En su momento</strong></span></span></div>
+          <div class="pieza" style="--r:-1.6deg;--y:4px;--bp:100%"><span class="rot">Medición</span><span class="cara"><span class="mk"><strong>Planillas</strong><i class="vos">Lo hacés vos</i></span><span class="dx"><strong>Cuánto vendió</strong></span></span></div>
+        </div>
+        <div class="capas" aria-hidden="true"><span class="capa capa-growth" style="--d:0">Deenex Growth</span><span class="capa capa-canal" style="--d:1">Canal propio</span><span class="capa capa-act" style="--d:2">Deenex Activa</span></div>
+        <div class="marcador sube" style="--k:3">
+          <div class="stat"><div class="mk"><b>5</b><span>proveedores distintos</span></div><div class="dx"><b>1</b><span>equipo, de punta a punta</span></div></div>
+          <div class="stat"><div class="mk"><b>Vos</b><span>hacés el trabajo</span></div><div class="dx"><b>Deenex</b><span>hace el trabajo</span></div></div>
+          <button type="button" class="btn btn-comparar invita" id="comparar" aria-pressed="false">Comparar Deenex</button>
+        </div>
       </div>
+      <p class="nota solo-dx"><b>Por eso trabajamos solo con cadenas y franquicias.</b></p>
     </div></div>
   </section>
 
@@ -711,6 +772,7 @@ em{font-style:normal;color:var(--violeta)}
     const l = celdas[i].querySelector('.lam'); if (l) l.scrollTop = 0;
     celdas[i].querySelectorAll('[data-contar]').forEach(contar);
     if (celdas[i].contains(red) && antes !== i) apagarRed();
+    if (celdas[i].contains(merc) && antes !== i) verMercado(false);
     if (enDeck) { try { history.replaceState(null, '', '#hoja-' + (i + 1)); } catch (e) {} }
   }
   function mostrarDeck(k) {
@@ -731,6 +793,7 @@ em{font-style:normal;color:var(--violeta)}
     if (m) mostrarDeck(Number(m[1]) - 1); else mostrarHub();
   }
   addEventListener('hashchange', ruta);
+  $('escena').addEventListener('scroll', e => { e.currentTarget.scrollLeft = 0; e.currentTarget.scrollTop = 0; });
   document.querySelectorAll('[data-ir]').forEach(el => el.addEventListener('click', () => {
     const k = H(el.dataset.ir);
     if (enDeck) ir(k); else location.hash = 'hoja-' + (k + 1);
@@ -831,6 +894,22 @@ em{font-style:normal;color:var(--violeta)}
   }
   sortear(false);
   $('sortear').onclick = () => sortear(true);
+
+  // hoja 2 · el mercado y «Comparar Deenex»
+  const merc = $('mercado'), comparar = $('comparar');
+  function verMercado(deenex) {
+    merc.classList.toggle('es-deenex', deenex);
+    comparar.textContent = deenex ? 'Ver el mercado' : 'Comparar Deenex';
+    comparar.setAttribute('aria-pressed', String(deenex));
+    merc.querySelector('.t-doble .mk').setAttribute('aria-hidden', String(deenex));
+    merc.querySelector('.t-doble .dx').setAttribute('aria-hidden', String(!deenex));
+  }
+  comparar.addEventListener('click', () => {
+    comparar.classList.remove('invita');
+    const deenex = !merc.classList.contains('es-deenex');
+    verMercado(deenex);
+    if (deenex) $('aviso').textContent = 'Deenex: un solo equipo, de punta a punta. Growth para traer clientes, canal propio para los pedidos y Activa para los datos, las campañas y la medición.';
+  });
 
   pintarClub(); pintarRed();
   ruta();
