@@ -832,6 +832,17 @@ em{font-style:normal;color:var(--violeta)}
     b.setAttribute('aria-label', 'Hoja ' + (k + 1) + ': ' + c.getAttribute('aria-label'));
     b.innerHTML = '<span></span>'; b.onclick = () => ir(k); $('ptos').append(b); return b;
   });
+  // si una hoja no entra en la pantalla (celulares con las barras del navegador, celular acostado), se achica lo justo
+  function encajar(celda) {
+    const l = celda && celda.querySelector('.lam'); if (!l || !l.clientHeight) return;
+    const hijos = [...l.children];
+    hijos.forEach(h => { h.style.zoom = ''; });
+    let z = 1;
+    for (let k = 0; k < 5 && l.scrollHeight > l.clientHeight + 1 && z > 0.7; k++) {
+      z = Math.max(0.7, z * l.clientHeight / l.scrollHeight - 0.004);
+      hijos.forEach(h => { h.style.zoom = z; });
+    }
+  }
   function ir(k) {
     const antes = i;
     i = Math.max(0, Math.min(n - 1, k));
@@ -845,6 +856,7 @@ em{font-style:normal;color:var(--violeta)}
     celdas[i].querySelectorAll('[data-contar]').forEach(contar);
     if (celdas[i].contains(red) && antes !== i) apagarRed();
     if (celdas[i].contains(merc) && antes !== i) reiniciarSim();
+    encajar(celdas[i]);
     if (enDeck) { try { history.replaceState(null, '', '#hoja-' + (i + 1)); } catch (e) {} }
   }
   function mostrarDeck(k) {
@@ -865,6 +877,10 @@ em{font-style:normal;color:var(--violeta)}
     if (m) mostrarDeck(Number(m[1]) - 1); else mostrarHub();
   }
   addEventListener('hashchange', ruta);
+  let tEncaje = 0;
+  addEventListener('resize', () => { clearTimeout(tEncaje); tEncaje = setTimeout(() => { if (enDeck) encajar(celdas[i]); }, 120); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { if (enDeck) encajar(celdas[i]); });
+  $('escena').addEventListener('click', () => { setTimeout(() => encajar(celdas[i]), 60); setTimeout(() => encajar(celdas[i]), 650); setTimeout(() => encajar(celdas[i]), 1500); });
   $('escena').addEventListener('scroll', e => { e.currentTarget.scrollLeft = 0; e.currentTarget.scrollTop = 0; });
   document.querySelectorAll('[data-ir]').forEach(el => el.addEventListener('click', () => {
     const k = H(el.dataset.ir);
